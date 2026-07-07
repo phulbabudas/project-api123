@@ -42,6 +42,13 @@ app.get('/', (req, res) => {
   });
 });
 
+app.get('/health', (req, res) => {
+  res.json({
+    status: 'ok',
+    message: 'AI Transcript API is running'
+  });
+});
+
 app.get('/transcribe', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'transcribe.html'));
 });
