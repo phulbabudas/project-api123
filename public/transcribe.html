@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Audio Transcriber</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; background: #f7f7f7; }
+      .card { max-width: 700px; margin: auto; background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+      button { padding: 0.7rem 1rem; margin-top: 0.7rem; cursor: pointer; }
+      textarea { width: 100%; min-height: 150px; margin-top: 1rem; }
+      .status { margin-top: 0.7rem; color: #444; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>System Audio Transcriber</h2>
+      <p>Yeh page system audio capture kar ke transcript banayegi.</p>
+      <button id="startBtn">Start Capture</button>
+      <button id="stopBtn" disabled>Stop Capture</button>
+      <div class="status" id="status">Waiting...</div>
+      <textarea id="result" placeholder="Transcript will appear here..."></textarea>
+    </div>
+
+    <script>
+      let mediaRecorder;
+      let chunks = [];
+      let stream;
+
+      const startBtn = document.getElementById('startBtn');
+      const stopBtn = document.getElementById('stopBtn');
+      const status = document.getElementById('status');
+      const result = document.getElementById('result');
+
+      startBtn.addEventListener('click', async () => {
+        try {
+          status.textContent = 'Requesting system audio...';
+          stream = await navigator.mediaDevices.getDisplayMedia({
+            video: true,
+            audio: true
+          });
+
+          const audioTracks = stream.getAudioTracks();
+          if (!audioTracks.length) {
+            throw new Error('No audio track found.');
+          }
+
+          mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+          chunks = [];
+          mediaRecorder.ondataavailable = (event) => {
+            if (event.data.size > 0) chunks.push(event.data);
+          };
+
+          mediaRecorder.onstop = async () => {
+            const blob = new Blob(chunks, { type: 'audio/webm' });
+            const arrayBuffer = await blob.arrayBuffer();
+            const base64 = btoa(String.fromCharCode(...new Uint8Array(arrayBuffer)));
+
+            status.textContent = 'Sending audio to server...';
+            const response = await fetch('/api/transcripts/transcribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                audioData: base64,
+                mimeType: 'audio/webm',
+                fileName: 'system-audio.webm',
+                language: 'en',
+                title: 'System Audio Transcript'
+              })
+            });
+
+            const data = await response.json();
+            result.value = data.content || data.message || 'No transcript returned.';
+            status.textContent = response.ok ? 'Transcription complete.' : 'Transcription failed.';
+          };
+
+          mediaRecorder.start();
+          status.textContent = 'Recording...';
+          startBtn.disabled = true;
+          stopBtn.disabled = false;
+        } catch (error) {
+          status.textContent = error.message || 'Could not start capture.';
+        }
+      });
+
+      stopBtn.addEventListener('click', () => {
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+          stream.getTracks().forEach((track) => track.stop());
+        }
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        status.textContent = 'Stopped.';
+      });
+    </script>
+  </body>
+</html>

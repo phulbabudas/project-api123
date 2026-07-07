@@ -1,0 +1,35 @@
+[
+  {
+    "id": "7896dfe0-5e6f-4dd0-8731-3b0e7af34252",
+    "title": "AI Summary",
+    "content": "Mock AI transcript for: Create a short meeting summary",
+    "speaker": "AI",
+    "status": "generated",
+    "aiSummary": "Mock summary generated locally for en. Add OPENAI_API_KEY to use the real model.",
+    "model": "gpt-4o-mini",
+    "source": "mock",
+    "createdAt": "2026-07-04T15:15:12.042Z",
+    "updatedAt": "2026-07-04T15:15:12.044Z"
+  },
+  {
+    "id": "73473588-0c3c-49a2-b77c-7625fff90e98",
+    "title": "AI Summary",
+    "content": "Mock AI transcript for: Create a short meeting summary",
+    "speaker": "AI",
+    "status": "generated",
+    "aiSummary": "Generated locally in en using gpt-4o-mini. Add OPENAI_API_KEY to use real OpenAI responses.",
+    "model": "gpt-4o-mini",
+    "createdAt": "2026-07-04T15:12:01.666Z",
+    "updatedAt": "2026-07-04T15:12:01.667Z"
+  },
+  {
+    "id": "f5b48c8b-fbb5-4068-85b4-dc0457262059",
+    "title": "Demo Transcript",
+    "content": "Hello from the API",
+    "speaker": "User",
+    "status": "draft",
+    "aiSummary": null,
+    "createdAt": "2026-07-03T14:47:39.830Z",
+    "updatedAt": "2026-07-03T14:47:39.830Z"
+  }
+]

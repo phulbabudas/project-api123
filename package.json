@@ -1,0 +1,26 @@
+{
+  "name": "ai-transcript-api",
+  "version": "1.0.0",
+  "description": "CRUD-based transcript API with optional AI generation",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "init:db": "node src/scripts/init-db.js",
+    "init:logs": "node src/scripts/init-api-logs-table.js"
+  },
+  "dependencies": {
+    "@langchain/openai": "^1.5.3",
+    "cors": "^2.8.0",
+    "dotenv": "^16.6.1",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.5.2",
+    "langchain": "^1.5.2",
+    "morgan": "^1.10.0",
+    "openai": "^6.45.0",
+    "pg": "^8.22.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
